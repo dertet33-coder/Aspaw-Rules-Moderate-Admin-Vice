@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10182b">
+<title>Aspaw Rules V100 — Ultimate Control</title>
+<style>
+:root{--bg:#0a1020;--panel:#111b30;--panel2:#17243d;--line:#263754;--text:#edf3ff;--muted:#9aabc7;--blue:#69a7ff;--green:#32d583;--yellow:#f6c453;--red:#ff6677;--shadow:0 18px 55px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b3260 0,transparent 36%),radial-gradient(ellipse at 100% 20%,#20244b 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.65 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}.shell{max-width:1220px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0 24px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.08em}.logo{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#62a5ff,#7c5cff);box-shadow:0 8px 25px #527fff55;font-size:20px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.22em;font-weight:700}.toplinks{display:flex;gap:8px;flex-wrap:wrap}.toplinks a,.pill{color:#cbd9f1;text-decoration:none;border:1px solid var(--line);background:#101a2d;padding:8px 13px;border-radius:999px;font-size:12px}
+.hero{border:1px solid #34496d;border-radius:28px;padding:clamp(25px,5vw,58px);background:linear-gradient(120deg,#152747ed,#10182bed 65%),linear-gradient(135deg,#4c87ff,#7e5dff);box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff15;border-radius:50%;right:-75px;top:-120px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05}.eyebrow{color:#8fbdff;text-transform:uppercase;letter-spacing:.2em;font-size:11px;font-weight:800}.hero h1{font-size:clamp(34px,6vw,65px);line-height:1.04;margin:12px 0}.hero p{max-width:650px;color:#b9c9e4;font-size:16px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{border:0;border-radius:12px;padding:11px 17px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#68a7ff,#7868ff);color:white;box-shadow:0 8px 22px #547fff33}.btn.secondary{background:#1b2b47;border:1px solid #405578;box-shadow:none}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 30px}.stat{background:#111b30d9;border:1px solid var(--line);border-radius:17px;padding:17px}.stat b{display:block;font-size:25px}.stat span{color:var(--muted);font-size:12px}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:20px;align-items:start}.sidebar{position:sticky;top:15px;background:#101a2dcc;border:1px solid var(--line);border-radius:20px;padding:15px}.side-title{font-size:10px;color:#8297b9;font-weight:900;letter-spacing:.18em;margin:8px 10px}.navbtn{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:0;background:transparent;color:#b9c8e0;padding:11px 12px;border-radius:11px;cursor:pointer;margin:2px 0}.navbtn:hover,.navbtn.active{background:#263b60;color:white}.navbtn .dot{width:8px;height:8px;border-radius:50%;background:var(--blue)}.navbtn[data-tab^="vice"] .dot{background:#ad91ff}.navbtn[data-tab^="moder"] .dot{background:#5db9ff}.navbtn[data-tab^="admin"] .dot{background:#f4bd55}
+.content{min-width:0}.section{display:none;animation:fade .25s ease}.section.active{display:block}@keyframes fade{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin:4px 0 18px}.section h2{font-size:28px;margin:0 0 5px}.section-head p{margin:0;color:var(--muted)}.search{width:min(270px,100%);background:#111b30;border:1px solid var(--line);border-radius:12px;color:white;padding:10px 13px;outline:none}.search:focus{border-color:var(--blue)}.panel{background:linear-gradient(145deg,#14213a,#10192b);border:1px solid var(--line);border-radius:19px;padding:20px;margin-bottom:16px;box-shadow:0 10px 30px #0002}.panel h3{margin:0 0 12px;font-size:17px}.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.role-card{background:#111c31;border:1px solid var(--line);border-radius:16px;padding:17px}.role-card h3{margin:0 0 6px}.role-card p{color:var(--muted);font-size:13px;margin:0 0 12px}.role-card button{background:#233b61;color:#dceaff;border:1px solid #3c5a85;border-radius:9px;padding:8px 11px;cursor:pointer}
+.rule-group{margin:16px 0 22px}.rule-title{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:900;margin:0 0 11px}.quote{border-left:4px solid var(--green);background:#12352c80;border-radius:0 12px 12px 0;padding:12px 15px;margin:8px 0;color:#e3fff1}.quote.warn{border-color:var(--yellow);background:#3a301580;color:#fff4d2}.quote.ban{border-color:var(--red);background:#3c1e2b80;color:#ffe5e9}.quote strong{display:block;margin-bottom:3px}.quote small{color:#b4c3d8;display:block;margin-top:4px}.badge{font-size:10px;text-transform:uppercase;letter-spacing:.1em;border-radius:99px;padding:4px 8px;font-weight:900}.green{color:#73efb1;background:#174b39}.yellow{color:#ffdc7b;background:#51401c}.red{color:#ff9eaa;background:#572631}.blue{color:#a7caff;background:#203d66}
+ul.clean{padding-left:20px;margin:8px 0;color:#c5d2e8}ul.clean li{margin:6px 0}.notice{border:1px solid #3c5579;background:#152947;border-radius:13px;padding:13px 15px;color:#c9dcf8;font-size:13px}.empty{display:none;color:var(--muted);padding:20px;text-align:center}.footer{text-align:center;color:#7185a6;font-size:12px;padding:30px 0 12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:5px;padding:8px}.side-title{display:none}.navbtn{white-space:nowrap;width:auto;flex:0 0 auto}.stats{grid-template-columns:repeat(2,1fr)}.role-grid{grid-template-columns:1fr 1fr}.section-head{flex-direction:column}.search{width:100%}}
+@media(max-width:520px){.shell{padding:14px}.top{align-items:flex-start}.toplinks{display:none}.role-grid{grid-template-columns:1fr}.hero{border-radius:20px}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:21px}}
+
+body.light{--bg:#edf3fb;--line:#d5dfed;--text:#14213a;--muted:#5e6f8a;background:#edf3fb;color:#14213a}
+body.light .sidebar,body.light .panel,body.light .stat,body.light .role-card{background:#fff;color:#14213a}
+body.light .navbtn{color:#40516d}body.light .navbtn.active{background:#dce9ff;color:#14213a}
+body.light .search{background:#fff;color:#14213a}
+.navbtn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8fbdff;outline-offset:3px}
+@media print{body{background:white;color:#111}.sidebar,.toplinks,.hero-actions,.search,.footer{display:none!important}.layout{display:block}.section{display:block!important;break-inside:avoid}.panel,.quote{box-shadow:none;break-inside:avoid}.hero{background:white;color:#111;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+  <div class="brand"><div class="logo">A</div><div>ASPAW RULES <span style='color:#8fbdff'>V100</span><small>ULTIMATE • MODERATION CONTROL</small></div></div>
+  <div class="toplinks"><button class="btn secondary" style="padding:8px 12px" onclick="toggleTheme()">◐ Тема</button><button class="btn secondary" style="padding:8px 12px" onclick="window.print()">Печать</button><a href="#roles">Команда</a><a href="#standards">Стандарты</a></div>
+</header>
+<section class="hero">
+  <div class="eyebrow">Официальный свод правил</div>
+  <h1>Aspaw Rules</h1>
+  <p>Единый регламент команды сообщества: обязанности вице, модераторов и администраторов, порядок применения мута, предупреждения и бана.</p>
+  <div class="hero-actions"><button class="btn" onclick="showTab('overview')">Открыть правила</button><button class="btn secondary" onclick="showTab('standards')">Стандарты команды</button></div>
+</section>
+<div class="stats">
+ <div class="stat"><b>3</b><span>уровня команды</span></div><div class="stat"><b>180</b><span>правил санкций</span></div><div class="stat"><b>20</b><span>правил каждого типа</span></div><div class="stat"><b>3</b><span>вида наказаний</span></div>
+</div>
+<div class="layout" id="roles">
+<aside class="sidebar">
+ <div class="side-title">НАВИГАЦИЯ</div>
+ <button class="navbtn" data-tab="dashboard" onclick="showTab('dashboard')"><i class="dot"></i>Центр управления</button>
+ <button class="navbtn active" data-tab="overview" onclick="showTab('overview')"><i class="dot"></i>Главная</button>
+ <button class="navbtn" data-tab="standards" onclick="showTab('standards')"><i class="dot"></i>Общие стандарты</button>
+ <div class="side-title">ВИЦЕ-ПРЕЗИДЕНТ</div>
+ <button class="navbtn" data-tab="vice" onclick="showTab('vice')"><i class="dot"></i>Правила вице</button>
+ <button class="navbtn" data-tab="vice-sanctions" onclick="showTab('vice-sanctions')"><i class="dot"></i>Мут • Варн • Бан</button>
+ <div class="side-title">МОДЕРАТОР</div>
+ <button class="navbtn" data-tab="moder" onclick="showTab('moder')"><i class="dot"></i>Правила модера</button>
+ <button class="navbtn" data-tab="moder-sanctions" onclick="showTab('moder-sanctions')"><i class="dot"></i>Мут • Варн • Бан</button>
+ <div class="side-title">АДМИНИСТРАТОР</div>
+ <button class="navbtn" data-tab="admin" onclick="showTab('admin')"><i class="dot"></i>Правила админа</button>
+ <button class="navbtn" data-tab="admin-sanctions" onclick="showTab('admin-sanctions')"><i class="dot"></i>Мут • Варн • Бан</button>
+ <div class="side-title">ДОПОЛНИТЕЛЬНО</div>
+ <button class="navbtn" data-tab="clubs" onclick="showTab('clubs')"><i class="dot"></i>Правила клубов</button>
+ <button class="navbtn" data-tab="appeals" onclick="showTab('appeals')"><i class="dot"></i>Апелляции</button>
+ <button class="navbtn" data-tab="applications" onclick="showTab('applications')"><i class="dot"></i>Анкеты команды</button>
+ <button class="navbtn" data-tab="matrix" onclick="showTab('matrix')"><i class="dot"></i>Таблица наказаний</button>
+ <button class="navbtn" data-tab="faq" onclick="showTab('faq')"><i class="dot"></i>Вопросы и ответы</button>
+</aside>
+<main class="content">
+<section class="section active" id="overview">
+ <div class="section-head"><div><h2>Добро пожаловать</h2><p>Выберите должность или раздел, чтобы открыть соответствующий регламент.</p></div></div>
+ <div class="panel"><h3>Как устроен свод правил</h3><p style="color:var(--muted)">У каждой должности есть отдельный раздел с обязанностями и отдельный раздел санкций. Цвет цитирования помогает быстро определить тип наказания.</p>
+ <div class="rule-group"><div class="quote"><strong>Мут — зелёное цитирование</strong>Временное ограничение возможности писать сообщения.</div><div class="quote warn"><strong>Варн — жёлтое цитирование</strong>Официальное предупреждение за нарушение правил.</div><div class="quote ban"><strong>Бан — красное цитирование</strong>Ограничение или полное прекращение доступа к сообществу.</div></div>
+ </div>
+ <div class="role-grid">
+  <div class="role-card"><h3>Вице-президент</h3><p>Координирует команду, контролирует работу модерации и помогает администрации.</p><button onclick="showTab('vice')">Открыть раздел →</button></div>
+  <div class="role-card"><h3>Модератор</h3><p>Следит за порядком, рассматривает нарушения и применяет разрешённые меры.</p><button onclick="showTab('moder')">Открыть раздел →</button></div>
+  <div class="role-card"><h3>Администратор</h3><p>Управляет системой, принимает сложные решения и контролирует команду.</p><button onclick="showTab('admin')">Открыть раздел →</button></div>
+ </div>
+ <div class="notice" style="margin-top:16px">Важно: наказание должно соответствовать тяжести нарушения. Перед применением санкции проверьте контекст, историю участника и доказательства. Исключения и спорные случаи передавайте старшему составу.</div>
+</section>
+<section class="section" id="standards">
+ <div class="section-head"><div><h2>Общие стандарты команды</h2><p>Обязательны для вице, модераторов и администраторов.</p></div></div>
+ <div class="panel"><h3>Единые требования</h3><ul class="clean">
+ <li>Соблюдать правила сообщества наравне с обычными участниками.</li><li>Общаться спокойно, уважительно и без провокаций.</li><li>Не использовать должность для личной выгоды, давления или мести.</li><li>Принимать решения только в пределах своих полномочий.</li><li>Проверять доказательства и контекст до выдачи наказания.</li><li>Не раскрывать личные данные, внутренние переписки и служебную информацию.</li><li>Не удалять доказательства и не скрывать собственные ошибки.</li><li>При конфликте интересов передавать рассмотрение другому сотруднику.</li><li>Фиксировать серьёзные нарушения и спорные решения.</li><li>Исправлять ошибочные наказания и уведомлять участника.</li></ul></div>
+ <div class="panel"><h3>Лестница мер</h3><div class="quote"><strong>1. Мут</strong>Для нарушений, которые можно остановить временным ограничением общения.</div><div class="quote warn"><strong>2. Варн</strong>Для фиксации нарушения и предупреждения о последствиях повторения.</div><div class="quote ban"><strong>3. Бан</strong>Для тяжёлых, повторных или опасных нарушений. Постоянный бан — только при достаточных основаниях.</div></div>
+</section>
+<section class="section" id="vice">
+ <div class="section-head"><div><h2>Правила вице-президента</h2><p>Старший координатор команды и связующее звено между модерацией и администрацией.</p></div></div>
+ <div class="panel"><h3>Обязанности и полномочия</h3><ul class="clean">
+ <li>Координировать работу модераторов и помогать им в сложных ситуациях.</li><li>Проверять качество рассмотрения жалоб, апелляций и заявок.</li><li>Следить за соблюдением регламента и единообразием наказаний.</li><li>Проводить разбор спорных случаев и передавать критические вопросы администратору.</li><li>Помогать новичкам команды освоить правила и инструменты.</li><li>Контролировать активность состава и сообщать о проблемах руководству.</li><li>Не менять глобальные настройки и структуру сообщества без разрешения администратора.</li><li>Не выдавать наказания из личной неприязни и не отменять решения без проверки.</li><li>Не обещать участникам исключений в обмен на услуги или выгоду.</li><li>Сохранять нейтралитет при рассмотрении конфликтов с друзьями и знакомыми.</li></ul></div>
+ <div class="panel"><h3>Запрещено вице-президенту</h3><ul class="clean"><li>Самовольно снимать или назначать администраторов.</li><li>Подделывать отчёты, доказательства или результаты проверок.</li><li>Давить на модераторов ради личных решений.</li><li>Раскрывать закрытые данные и внутренние обсуждения.</li><li>Использовать полномочия для угроз, травли или шантажа.</li></ul></div>
+</section>
+<section class="section" id="moder">
+ <div class="section-head"><div><h2>Правила модератора</h2><p>Ежедневная модерация чата и поддержание безопасной атмосферы.</p></div></div>
+ <div class="panel"><h3>Обязанности и полномочия</h3><ul class="clean">
+ <li>Следить за сообщениями, участниками и соблюдением правил чата.</li><li>Реагировать на жалобы и проверять приложенные доказательства.</li><li>Выдавать муты и предупреждения в пределах установленной политики.</li><li>Передавать сложные случаи вице-президенту или администратору.</li><li>Объяснять участнику причину наказания и указывать нарушенное правило.</li><li>Сохранять доказательства серьёзных нарушений.</li><li>Проверять срок ограничения и своевременно снимать ошибочные меры.</li><li>Поддерживать порядок без грубости, провокаций и публичных унижений.</li><li>Не вмешиваться в личные споры, если они не нарушают правила сообщества.</li><li>Сообщать старшему составу о технических проблемах и злоупотреблениях.</li></ul></div>
+ <div class="panel"><h3>Запрещено модератору</h3><ul class="clean"><li>Выдавать бан, если такое право отдельно не предоставлено.</li><li>Менять чужие наказания без согласования.</li><li>Удалять жалобы или доказательства ради сокрытия ошибки.</li><li>Провоцировать участников и намеренно создавать конфликт.</li><li>Разглашать внутренние данные и использовать служебные права не по назначению.</li></ul></div>
+</section>
+<section class="section" id="admin">
+ <div class="section-head"><div><h2>Правила администратора</h2><p>Ответственность за управление сообществом, командой и системой правил.</p></div></div>
+ <div class="panel"><h3>Обязанности и полномочия</h3><ul class="clean">
+ <li>Устанавливать и обновлять правила сообщества и команды.</li><li>Назначать, обучать, проверять и при необходимости снимать сотрудников.</li><li>Рассматривать апелляции на серьёзные наказания и решения команды.</li><li>Принимать окончательные решения по сложным и повторным нарушениям.</li><li>Следить за безопасностью, доступами и сохранностью служебной информации.</li><li>Проверять обоснованность банов и корректность действий модерации.</li><li>Обеспечивать прозрачную систему отчётности и рассмотрения жалоб.</li><li>Не допускать фаворитизма и применять единые критерии ко всем.</li><li>Уведомлять команду об изменениях регламента.</li><li>Нести ответственность за злоупотребления доступами и решениями.</li></ul></div>
+ <div class="panel"><h3>Запрещено администратору</h3><ul class="clean"><li>Использовать доступы для личной выгоды или мести.</li><li>Передавать административные права посторонним.</li><li>Удалять важные журналы действий и доказательства.</li><li>Наказывать без проверки, если ситуация допускает проверку.</li><li>Скрывать утечки данных, взломы или серьёзные инциденты.</li></ul></div>
+</section>
+
+<section class="section" id="dashboard">
+ <div class="section-head"><div><h2>Центр управления V100</h2><p>Быстрый доступ ко всем разделам регламента Aspaw.</p></div></div>
+ <div class="role-grid">
+  <div class="role-card"><h3>Вице-президент</h3><p>Координация состава, проверки решений и контроль апелляций.</p><button onclick="showTab('vice')">Открыть правила →</button></div>
+  <div class="role-card"><h3>Модератор</h3><p>Порядок в чате, проверка жалоб и применение мер.</p><button onclick="showTab('moder')">Открыть правила →</button></div>
+  <div class="role-card"><h3>Администратор</h3><p>Управление системой, доступами, командой и сложными случаями.</p><button onclick="showTab('admin')">Открыть правила →</button></div>
+ </div>
+ <div class="panel"><h3>Быстрые разделы</h3><div class="hero-actions">
+ <button class="btn" onclick="showTab('vice-sanctions')">Санкции вице</button><button class="btn" onclick="showTab('moder-sanctions')">Санкции модера</button><button class="btn" onclick="showTab('admin-sanctions')">Санкции админа</button><button class="btn secondary" onclick="showTab('clubs')">Правила клубов</button><button class="btn secondary" onclick="showTab('appeals')">Апелляции</button>
+ </div></div>
+ <div class="notice">V100 — расширенный регламент. Все решения должны быть обоснованы, соразмерны нарушению и доступны для последующей проверки.</div>
+</section>
+<section class="section" id="clubs">
+ <div class="section-head"><div><h2>Правила клубов</h2><p>Общий порядок для владельцев, руководителей и участников клубов.</p></div></div>
+ <div class="panel"><h3>20 правил клубного пространства</h3><ol class="clean">
+ <li>У каждого клуба должны быть понятные название, описание и тематика.</li><li>Участники соблюдают общие правила сообщества и правила клуба.</li><li>Руководитель отвечает за порядок внутри своего пространства.</li><li>Запрещены травля, угрозы и унижение участников.</li><li>Запрещены флуд, спам и засорение обсуждений.</li><li>Реклама допускается только с разрешения администрации.</li><li>Нельзя публиковать личные данные без согласия владельца.</li><li>Нельзя выдавать себя за администратора или руководителя клуба.</li><li>Решения о приёме и исключении участников должны иметь основания.</li><li>Запрещено использовать клуб для мошенничества.</li><li>Конфликты решаются спокойно, без массовых нападок.</li><li>Руководитель не вправе отменять общие правила сообщества.</li><li>Модератор клуба не превышает выданные полномочия.</li><li>Запрещены опасные ссылки и подозрительные файлы.</li><li>Мероприятия должны соответствовать правилам платформы и законам.</li><li>Нельзя принуждать участника раскрывать личную информацию.</li><li>Жалобы на руководителя направляются вышестоящей администрации.</li><li>При смене руководителя материалы и доступы передаются безопасно.</li><li>Неактивность клуба может стать основанием для проверки статуса.</li><li>Администрация вправе вмешаться при угрозе безопасности.</li>
+ </ol></div>
+</section>
+<section class="section" id="appeals">
+ <div class="section-head"><div><h2>Апелляции и пересмотр наказаний</h2><p>Порядок подачи, проверки и принятия решения.</p></div></div>
+ <div class="panel"><h3>Как подать апелляцию</h3><ol class="clean"><li>Указать Telegram-ник или идентификатор участника.</li><li>Указать вид наказания, дату и сотрудника, если известно.</li><li>Описать ситуацию спокойно и без оскорблений.</li><li>Приложить доказательства: ссылки, скриншоты или сообщения.</li><li>Объяснить, почему наказание кажется ошибочным или чрезмерным.</li><li>Не создавать дубликаты заявки, пока первая рассматривается.</li></ol></div>
+ <div class="panel"><h3>Правила рассмотрения</h3><ul class="clean"><li>Апелляцию проверяет незаинтересованный сотрудник.</li><li>При необходимости запрашиваются объяснения выдавшего наказание.</li><li>Решение основывается на фактах, а не на статусе участника.</li><li>Наказание могут оставить, сократить, заменить или отменить.</li><li>Причина решения сообщается заявителю.</li><li>Серьёзные ошибки сотрудника передаются руководству.</li></ul></div>
+ <div class="notice">Подача апелляции не гарантирует отмену наказания. Заведомо ложные доказательства могут повлечь отдельные меры.</div>
+</section>
+<section class="section" id="applications">
+ <div class="section-head"><div><h2>Анкеты на должности</h2><p>Единый стандарт отбора кандидатов в команду.</p></div></div>
+ <div class="panel"><h3>Обязательные сведения</h3><ul class="clean"><li>Telegram-ник и username (если есть).</li><li>Желаемая должность: модератор, вице-президент или администратор.</li><li>Часовой пояс и примерная доступность.</li><li>Опыт модерации и примеры решённых ситуаций.</li><li>Почему кандидат хочет вступить в команду.</li><li>Как кандидат поступит при конфликте интересов.</li><li>Согласие с правилами и готовность пройти испытательный срок.</li></ul></div>
+ <div class="role-grid"><div class="role-card"><h3>Модератор</h3><p>Внимательность, спокойствие, знание правил и проверка доказательств.</p></div><div class="role-card"><h3>Вице-президент</h3><p>Опыт координации, объективность и разбор спорных ситуаций.</p></div><div class="role-card"><h3>Администратор</h3><p>Доверие, системное мышление, безопасность и ответственность.</p></div></div>
+ <div class="panel"><h3>Причины отказа</h3><ul class="clean"><li>Неполная или заведомо ложная анкета.</li><li>Незнание правил и нежелание обучаться.</li><li>Конфликтное поведение или прошлые злоупотребления.</li><li>Недостаточная активность для должности.</li><li>Стремление получить власть ради личной выгоды.</li><li>Отсутствие свободного места в составе.</li></ul></div>
+</section>
+<section class="section" id="matrix">
+ <div class="section-head"><div><h2>Таблица наказаний</h2><p>Ориентир для последовательного и соразмерного применения мер.</p></div></div>
+ <div class="panel"><h3>Матрица решений</h3><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;min-width:540px"><thead><tr style="color:#9fb6d8;text-align:left"><th style="padding:12px;border-bottom:1px solid #34496d">Ситуация</th><th style="padding:12px;border-bottom:1px solid #34496d">Первый случай</th><th style="padding:12px;border-bottom:1px solid #34496d">Повтор</th><th style="padding:12px;border-bottom:1px solid #34496d">Тяжёлый случай</th></tr></thead><tbody>
+ <tr><td style="padding:12px;border-bottom:1px solid #263754">Флуд / спам</td><td style="padding:12px;border-bottom:1px solid #263754">Замечание / мут</td><td style="padding:12px;border-bottom:1px solid #263754">Мут</td><td style="padding:12px;border-bottom:1px solid #263754">Временный бан при атаке</td></tr>
+ <tr><td style="padding:12px;border-bottom:1px solid #263754">Оскорбления</td><td style="padding:12px;border-bottom:1px solid #263754">Варн</td><td style="padding:12px;border-bottom:1px solid #263754">Мут / варн</td><td style="padding:12px;border-bottom:1px solid #263754">Бан при угрозах или травле</td></tr>
+ <tr><td style="padding:12px;border-bottom:1px solid #263754">Реклама</td><td style="padding:12px;border-bottom:1px solid #263754">Удаление / варн</td><td style="padding:12px;border-bottom:1px solid #263754">Мут</td><td style="padding:12px;border-bottom:1px solid #263754">Бан при массовом спаме</td></tr>
+ <tr><td style="padding:12px;border-bottom:1px solid #263754">Угрозы / доксинг</td><td style="padding:12px;border-bottom:1px solid #263754">Проверка и эскалация</td><td style="padding:12px;border-bottom:1px solid #263754">—</td><td style="padding:12px;border-bottom:1px solid #263754">Бан при подтверждении</td></tr>
+ <tr><td style="padding:12px">Обход наказания</td><td style="padding:12px">Проверка фактов</td><td style="padding:12px">Усиление меры</td><td style="padding:12px">Бан при подтверждении</td></tr>
+ </tbody></table></div><p style="color:var(--muted);font-size:12px">Матрица — ориентир, а не автоматическое назначение наказания. Учитывайте контекст, последствия и доказательства.</p></div>
+</section>
+<section class="section" id="faq">
+ <div class="section-head"><div><h2>Вопросы и ответы</h2><p>Разъяснения по применению регламента.</p></div></div>
+ <div class="panel"><h3>Можно ли выдать бан сразу?</h3><p style="color:var(--muted)">Да, при тяжёлом подтверждённом нарушении: угрозах, публикации личных данных, мошенничестве или атаке на сообщество.</p></div>
+ <div class="panel"><h3>Может ли модератор выдать бан?</h3><p style="color:var(--muted)">Только если администратор отдельно предоставил такое полномочие. По умолчанию тяжёлые случаи передаются выше.</p></div>
+ <div class="panel"><h3>Что делать при ошибочном наказании?</h3><p style="color:var(--muted)">Проверить материалы, исправить или отменить меру, уведомить участника и сообщить руководству о серьёзной ошибке.</p></div>
+ <div class="panel"><h3>Можно ли обжаловать решение администратора?</h3><p style="color:var(--muted)">Да. Апелляцию может рассмотреть владелец сообщества или назначенный независимый проверяющий.</p></div>
+ <div class="panel"><h3>Нужно ли сохранять доказательства?</h3><p style="color:var(--muted)">Да, особенно для банов, повторных нарушений, угроз и спорных решений. Доступ к ним должен быть ограничен.</p></div>
+</section>
+
+<section class="section" id="vice-sanctions"><div class="section-head"><div><h2>Санкции: вице-президент</h2><p>20 оснований для каждого типа меры. Применяются к участникам в рамках полномочий должности.</p></div><input class="search" placeholder="Поиск по правилам…" oninput="filterRules(this)"></div><div id="vice-rules"></div></section>
+<section class="section" id="moder-sanctions"><div class="section-head"><div><h2>Санкции: модератор</h2><p>20 оснований для каждого типа меры. Модератор действует в пределах выданных прав.</p></div><input class="search" placeholder="Поиск по правилам…" oninput="filterRules(this)"></div><div id="moder-rules"></div></section>
+<section class="section" id="admin-sanctions"><div class="section-head"><div><h2>Санкции: администратор</h2><p>20 оснований для каждого типа меры. Администратор проверяет тяжесть и историю нарушений.</p></div><input class="search" placeholder="Поиск по правилам…" oninput="filterRules(this)"></div><div id="admin-rules"></div></section>
+</main></div>
+<div class="footer">ASPAW RULES • Внутренний регламент сообщества • Версия 100.0 • ULTIMATE</div>
+</div>
+<script>
+const data={
+mute:[
+"Флуд короткими сообщениями подряд после просьбы остановиться.","Повторная отправка одинаковых сообщений.","Чрезмерное использование CAPS LOCK, мешающее общению.","Навязчивая отправка эмодзи или символов.","Оффтоп в тематическом канале после предупреждения.","Мелкая провокация участников без угроз и травли.","Реклама стороннего проекта без разрешения.","Неоднократное нарушение установленного формата общения.","Засорение чата бессмысленными сообщениями.","Повторное упоминание участников без необходимости.","Спам командами или запросами к ботам.","Публикация слишком большого числа стикеров подряд.","Продолжение спора после просьбы перенести его в другое место.","Нарушение порядка проведения мероприятия.","Повторные бессодержательные жалобы в общий чат.","Навязчивые сообщения в адрес одного участника.","Публикация неуместного контента, не требующего немедленного бана.","Обход просьбы модератора прекратить конкретное поведение.","Повторное использование запрещённых форматов сообщений.","Создание помех официальному объявлению или обсуждению."
+],
+warn:[
+"Первое подтверждённое оскорбление участника без угроз.","Повторный флуд после ранее выданного мута.","Публичная провокация конфликта между участниками.","Игнорирование корректного требования команды прекратить нарушение.","Размещение скрытой рекламы или самопиара.","Нарушение правил тематического раздела после замечания.","Распространение неподтверждённых обвинений о пользователе.","Попытка обойти временное ограничение через другой аккаунт без тяжёлых обстоятельств.","Неуважительное обращение к участникам команды.","Повторное нарушение порядка в голосовом или текстовом мероприятии.","Публикация чужого сообщения вне контекста с целью травли.","Намеренное введение участников в заблуждение по правилам сообщества.","Повторные провокации в апелляции вместо аргументов.","Нарушение правил оформления заявок после разъяснения.","Попытка сорвать обсуждение или голосование.","Публикация нежелательных ссылок после предупреждения.","Систематическое игнорирование закреплённых правил.","Необоснованное обвинение команды в злоупотреблении без фактов.","Повторное нарушение договорённостей мероприятия.","Иное несерьёзное нарушение, для которого предусмотрено предупреждение."
+],
+ban:[
+"Угрозы физической расправой или причинением вреда.","Публикация личных данных другого человека без согласия.","Мошенничество, выманивание денег или доступов.","Распространение вредоносных ссылок или файлов.","Организованная травля участника.","Призывы к насилию или преследованию.","Публикация интимных материалов без согласия.","Попытка взлома аккаунтов, ботов или инфраструктуры сообщества.","Массовый спам рекламой после неоднократных ограничений.","Обход ранее выданного бана через новые аккаунты.","Распространение опасных инструкций или материалов, нарушающих закон.","Шантаж участника или сотрудника сообщества.","Подделка личности сотрудника для получения доступа.","Координация рейда или массовой атаки на чат.","Систематические тяжёлые оскорбления и преследование.","Распространение украденных учётных данных.","Публикация контента сексуальной эксплуатации или насилия.","Создание угрозы безопасности участников или сообщества.","Повторные тяжёлые нарушения после документированных санкций.","Иное грубое нарушение, при котором пребывание в сообществе создаёт реальную угрозу."
+]};
+const roleNames={vice:"Вице-президент",moder:"Модератор",admin:"Администратор"};
+function makeRules(role){const root=document.getElementById(role+"-rules");const types=[["mute","Мут","green","Временное ограничение общения"],["warn","Варн","yellow","Официальное предупреждение"],["ban","Бан","red","Ограничение доступа к сообществу"]];root.innerHTML=types.map(([key,title,color,desc])=>`<div class="rule-group" data-group="${key}"><div class="rule-title">${title} <span class="badge ${color}">20 правил</span></div><p style="color:var(--muted);font-size:13px;margin-top:-5px">${desc}</p>${data[key].map((r,i)=>`<div class="quote ${key==='warn'?'warn':key==='ban'?'ban':''}" data-search="${(r+' '+title+' '+roleNames[role]).toLowerCase()}"><strong>Правило ${i+1}.</strong>${r}<small>Мера применяется с учётом контекста, доказательств и истории нарушений.</small></div>`).join('')}</div>`).join('')}
+["vice","moder","admin"].forEach(makeRules);
+function toggleTheme(){document.body.classList.toggle('light');try{localStorage.setItem('aspaw-theme',document.body.classList.contains('light')?'light':'dark')}catch(e){}}
+try{if(localStorage.getItem('aspaw-theme')==='light')document.body.classList.add('light')}catch(e){}
+function showTab(id){document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===id));document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));window.scrollTo({top:0,behavior:"smooth"})}
+function filterRules(input){const q=input.value.toLowerCase().trim(),root=input.closest(".section");root.querySelectorAll(".quote").forEach(el=>el.style.display=el.dataset.search.includes(q)?"":"none");root.querySelectorAll(".rule-group").forEach(g=>{const visible=[...g.querySelectorAll(".quote")].some(x=>x.style.display!=="none");g.style.display=visible?"":"none"})}
+</script>
+</body></html>
